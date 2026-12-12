@@ -1,45 +1,36 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import { sendHello } from './api'
 
 function App() {
 
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
 
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const sendData = async () => {
-    try {
-      const response = await fetch('http://localhost:5000/hello', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ name }),
-      });
-
-      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-      
-
-
-      const data = await response.json();
-      setMessage(data.message || '');
-    } catch (err) {
-      setMessage(`Error: ${err.message}`);
-    }
+    if (loading) return;
+    setLoading(true); setError('');
+    try { const data=await sendHello(name, import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'); setMessage(data.message); }
+    catch { setError('The server could not complete the request. Check that it is running, then retry.'); }
+    finally { setLoading(false); }
   };
 
   return (
     <div style={{ padding: '40px' }}>
       <h1>Frontend</h1>
 
-      <input
+      <input aria-label="Your name"
         type="text"
         placeholder="name"
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
 
-      <button onClick={sendData}>SEND</button>
+      <button onClick={sendData} disabled={loading}>{loading ? "Sending…" : "SEND"}</button>
+      {error && <p role="alert">{error}</p>}
 
-      <h2>{message}</h2>
+      <p role="status">{message}</p>
 
     </div>
   )
