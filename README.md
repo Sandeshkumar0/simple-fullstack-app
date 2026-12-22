@@ -1,6 +1,6 @@
-# Simple full-stack greeting app
+# Full-Stack Greeting App
 
-React/Vite client + Express API. Node.js 22.12+ and npm are required. No database or credentials are required (Mongoose is installed but unused).
+A small React and Node.js example that demonstrates a browser client calling a greeting API.
 
 From `server`, run `npm ci`, copy `.env.example` to `.env` if changing the port, then `npm start`. From `client` in a second terminal, run `npm ci` and `npm run dev`. Open the Vite URL, normally http://localhost:5173. Enter a name and send it. API defaults to http://localhost:5000; `client/.env.example` shows the optional override.
 
