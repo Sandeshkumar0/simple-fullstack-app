@@ -2,19 +2,22 @@
   "name": "server",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "type": "module",
   "scripts": {
-    "test": "node --test test.mjs",
-    "start": "node server.js"
+    "test": "node --test",
+    "start": "node server.js",
+    "admin": "node promote-admin.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
-    "express": "^5.2.1",
-    "mongoose": "^9.6.2"
+    "express": "^5.2.1"
   }
 }

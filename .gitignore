@@ -1,6 +1,7 @@
 # Ignore environment files
 .env
 /server/.env
+/server/data/
 
 # Node modules
 node_modules/
