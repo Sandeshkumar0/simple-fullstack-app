@@ -2,6 +2,24 @@
 
 Daymark is a full-stack task workspace built with React, Express, and SQLite. Create an account, save and edit tasks, mark them complete, and filter the list by status. The original greeting demo is available at the bottom of the page.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  Browser[React / Vite] -->|Same-origin API| API[Express]
+  API --> SQLite[(SQLite)]
+  API -->|Bounded fetch| External[JSONPlaceholder]
+```
+
+| Path | Purpose |
+| --- | --- |
+| [client/](client/) | React workspace and development proxy |
+| [server/](server/) | Express routes, sessions, SQLite and task services |
+| [nginx/](nginx/) | Reverse proxy and rate limits for container deployment |
+| [compose.yaml](compose.yaml) | Local full-stack environment |
+
+This is a practical backend learning project: the reusable task flow shows authentication, owner-scoped CRUD, pagination, role checks and handling upstream timeouts. It is not a hosted multi-tenant SaaS.
+
 ## Run locally
 
 Use Node.js 22.13 or later.
